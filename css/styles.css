@@ -1914,3 +1914,110 @@ html.page-exit-to-right body {
     outline: 3px solid #1689be;
     outline-offset: 2px;
 }
+
+/* --- SHARED MAIN NAVIGATION --- */
+.navbar {
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(8px, 1vw, 16px);
+    padding-block: 2px;
+}
+
+.landing-page .navbar {
+    padding-block: 2px;
+}
+
+.navbar a,
+.landing-page .navbar a {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 10px;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+    transition: none;
+}
+
+.nav-charts {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(0px, 0.7vw, 12px);
+    min-width: 0;
+}
+
+.navbar > a[aria-current="page"],
+.nav-charts a[aria-current="page"] {
+    border-bottom-color: currentColor;
+    font-weight: 700;
+}
+
+.navbar a:focus-visible {
+    outline: 3px solid #ffdf6e;
+    outline-offset: 2px;
+    position: relative;
+    z-index: 1;
+}
+
+@media (max-width: 700px) {
+    .navbar,
+    body:has(.about-section) .navbar {
+        box-sizing: border-box;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        gap: 8px;
+        overflow-x: auto;
+        padding: 2px 12px;
+        white-space: nowrap;
+        scroll-padding-inline: 12px;
+    }
+
+    .nav-charts {
+        flex: 0 0 auto;
+        gap: 4px;
+        justify-content: flex-start;
+    }
+}
+
+@media (max-width: 760px) {
+    .landing-page .navbar {
+        box-sizing: border-box;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        gap: 8px;
+        overflow-x: auto;
+        padding: 2px 10px;
+        white-space: nowrap;
+        scroll-padding-inline: 10px;
+    }
+
+    .landing-page .nav-charts {
+        flex: 0 0 auto;
+        gap: 4px;
+        justify-content: flex-start;
+    }
+}
+
+@media (max-width: 760px) {
+    .navbar {
+        scrollbar-width: none;
+    }
+
+    .navbar::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+@media (forced-colors: active) {
+    .navbar > a[aria-current="page"],
+    .nav-charts a[aria-current="page"] {
+        border-bottom-color: CanvasText;
+    }
+
+    .navbar a:focus-visible {
+        outline-color: CanvasText;
+    }
+}
